@@ -1,98 +1,95 @@
-﻿
-using MachineTest.Model;
-using MachineTest.Repositories;
+﻿using MachineTest.Repositories;
 
 namespace MachineTest
 {
-
-    //declaring enum for account status 
-    //savings and current account
-
     public enum AccountStatus
     {
-        Savings,  //saving account
-        Current, //current account
-
+        Savings,
+        Current
     }
+
     internal class Program
     {
         static void Main(string[] args)
         {
             AdminCrud admin = new AdminCrud();
+
             while (true)
             {
-            
-                Console.WriteLine("-------------Welcome to Bank Management System-----------");
-                Console.WriteLine("ADMIN MENU");
-                Console.WriteLine("1.Add New Customer");
-                Console.WriteLine("2.Display Customer");
-                Console.WriteLine("3.Update Customer");
-                Console.WriteLine("4.Delete Customer");
-                Console.WriteLine("5.Search Customer");
-                Console.WriteLine("6.Exit");
-                Console.WriteLine("Enter your choice:");
+                Console.WriteLine("\n------------- Welcome to Bank Management System -----------");
+                Console.WriteLine("1. Add New Customer");
+                Console.WriteLine("2. Display Customers");
+                Console.WriteLine("3. Update Customer");
+                Console.WriteLine("4. Delete Customer");
+                Console.WriteLine("5. Search Customer");
+                Console.WriteLine("6. Exit");
+                Console.Write("Enter your choice: ");
+
                 string choice = Console.ReadLine();
 
-                switch(choice)
+                switch (choice)
                 {
-                    #region 1.add new customer
                     case "1":
-
-                        Console.WriteLine("Adding new customer...");
-                        //taking input from user for customer name
-                        Console.WriteLine("Enter Customer Name:");
+                        Console.Write("Enter Customer Name: ");
                         string name = Console.ReadLine();
 
-
-                        //taking input  from user for account number
-                        Console.WriteLine("Select account type:");
+                        Console.WriteLine("Select Account Type:");
                         Console.WriteLine("1. Savings");
                         Console.WriteLine("2. Current");
-                        int accountChoice = int.Parse(Console.ReadLine());
-                        AccountStatus accountType = (AccountStatus)(accountChoice - 1);
+                        int accChoice = int.Parse(Console.ReadLine());
+                        AccountStatus accType = (AccountStatus)(accChoice - 1);
 
-                        //taking input from user for mobile numberr 
-                        Console.WriteLine("Enter valid Mobile Number");
-                        string mobileNumber = Console.ReadLine();
+                        Console.Write("Enter Mobile Number: ");
+                        string mobile = Console.ReadLine();
 
-                        //taking input from user for email id
-                        Console.WriteLine("Enter valid Email Id");
-                        string emailId = Console.ReadLine();
+                        Console.Write("Enter Email ID: ");
+                        string email = Console.ReadLine();
 
-
-                        Console.WriteLine("Total customers = " + customers.Count);
-
-
-                        //call add new customer method
-
+                        admin.AddNewCustomer(name, accType, mobile, email);
+                        Console.WriteLine("Customer added successfully!");
                         break;
-                    #endregion
+
                     case "2":
                         admin.DisplayCustomers();
                         break;
 
-
-                        //call display customer method
-                        break;
                     case "3":
-                        //call update customer method
+                        Console.Write("Enter Account Number: ");
+                        int updAcc = int.Parse(Console.ReadLine());
+
+                        Console.Write("Enter New Name: ");
+                        string newName = Console.ReadLine();
+
+                        Console.Write("Enter New Mobile: ");
+                        string newMobile = Console.ReadLine();
+
+                        Console.Write("Enter New Email: ");
+                        string newEmail = Console.ReadLine();
+
+                        admin.UpdateCustomer(updAcc, newName, newMobile, newEmail);
                         break;
+
                     case "4":
-                        //call delete customer method
+                        Console.Write("Enter Account Number: ");
+                        int delAcc = int.Parse(Console.ReadLine());
+                        admin.DeleteCustomer(delAcc);
                         break;
+
                     case "5":
-                        //call search customer method
+                        Console.Write("Enter Account Number: ");
+                        int searchAcc = int.Parse(Console.ReadLine());
+                        admin.SearchCustomer(searchAcc);
                         break;
+
                     case "6":
                         Environment.Exit(0);
                         break;
+
                     default:
-                        Console.WriteLine("Invalid choice. Please try again.");
+                        Console.WriteLine("Invalid choice!");
                         break;
                 }
-
             }
-              
         }
     }
 }

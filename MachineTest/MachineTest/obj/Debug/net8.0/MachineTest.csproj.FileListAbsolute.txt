@@ -12,3 +12,4 @@ C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\
 C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\MachineTest.pdb
 C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\MachineTest.genruntimeconfig.cache
 C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\ref\MachineTest.dll
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\MachineTest.sourcelink.json

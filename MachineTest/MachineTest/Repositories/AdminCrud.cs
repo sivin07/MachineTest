@@ -7,32 +7,23 @@ namespace MachineTest.Repositories
 {
     public class AdminCrud : Iadmin
     {
-        // container for storing customers
         private Dictionary<int, Customer> customers;
 
-        // constructor
         public AdminCrud()
         {
             customers = new Dictionary<int, Customer>();
         }
 
-        // ADD NEW CUSTOMER
         public void AddNewCustomer(string name, AccountStatus accountType, string mobileNumber, string emailId)
         {
-            // auto-generate values
             int accountNumber = IdGenerator.GenerateAccountNumber();
             int atmPin = IdGenerator.GenerateAtmPin();
 
-            // default balances
-            float balance = 0;
-            float minBalance = 0;
-
-            // create customer object
             Customer customer = new Customer(
                 accountNumber,
                 name,
-                balance,
-                minBalance,
+                0,
+                0,
                 emailId,
                 mobileNumber,
                 emailId,
@@ -40,65 +31,66 @@ namespace MachineTest.Repositories
             );
 
             customer.AccountStatus = accountType;
-
-            // store customer
             customers.Add(accountNumber, customer);
 
-            //Console.WriteLine("Customer added successfully!");
-            //Console.WriteLine("Account Number : " + accountNumber);
-            //Console.WriteLine("ATM PIN  : " + atmPin);
+            Console.WriteLine($"Account Number: {accountNumber}");
+            Console.WriteLine($"ATM PIN: {atmPin}");
         }
 
-        // DISPLAY ALL CUSTOMERS
         public void DisplayCustomers()
         {
             if (customers.Count == 0)
             {
-                Console.WriteLine("No customers available.");
+                Console.WriteLine("No customers found.");
                 return;
             }
 
-            foreach (var item in customers)
+            foreach (var cust in customers.Values)
             {
-                Customer customer = item.Value;
-                Console.WriteLine("Account Number : " + customer.AccountNumber);
-                Console.WriteLine("Name : " + customer.CustName);
-                Console.WriteLine("Account Type : " + customer.AccountStatus);
-                Console.WriteLine("Balance: " + customer.Balance);
+                Console.WriteLine("--------------------------------");
+                Console.WriteLine("Account No: " + cust.AccountNumber);
+                Console.WriteLine("Name: " + cust.CustName);
+                Console.WriteLine("Account Type: " + cust.AccountStatus);
+                Console.WriteLine("Balance: " + cust.Balance);
             }
         }
 
-        
-
-
-        // DISPLAY ALL CUSTOMERS
-        //Delete customer
         public void DeleteCustomer(int accountNumber)
+        {
+            if (customers.Remove(accountNumber))
+                Console.WriteLine("Customer deleted successfully.");
+            else
+                Console.WriteLine("Account not found.");
+        }
+
+        public void SearchCustomer(int accountNumber)
         {
             if (customers.ContainsKey(accountNumber))
             {
-                customers.Remove(accountNumber);
-                Console.WriteLine("Customer deleted successfully!");
+                Customer c = customers[accountNumber];
+                Console.WriteLine("Name: " + c.CustName);
+                Console.WriteLine("Mobile: " + c.MobileNumber);
+                Console.WriteLine("Email: " + c.EmailId);
             }
             else
             {
-                Console.WriteLine("Account number not found..!!!");
+                Console.WriteLine("Account not found.");
             }
         }
 
-
-
-
-        // SEARCH CUSTOMER
-        public void SearchCustomer(int accountNumber)
-        {
-            throw new NotImplementedException();
-        }
-
-        // UPDATE CUSTOMER
         public void UpdateCustomer(int accountNumber, string name, string mobileNumber, string emailId)
         {
-            throw new NotImplementedException();
+            if (customers.ContainsKey(accountNumber))
+            {
+                customers[accountNumber].CustName = name;
+                customers[accountNumber].MobileNumber = mobileNumber;
+                customers[accountNumber].EmailId = emailId;
+                Console.WriteLine("Customer updated successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Account not found.");
+            }
         }
     }
 }
