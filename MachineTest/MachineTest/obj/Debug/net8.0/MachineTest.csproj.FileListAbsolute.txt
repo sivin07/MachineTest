@@ -1,0 +1,14 @@
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\bin\Debug\net8.0\MachineTest.exe
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\bin\Debug\net8.0\MachineTest.deps.json
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\bin\Debug\net8.0\MachineTest.runtimeconfig.json
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\bin\Debug\net8.0\MachineTest.dll
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\bin\Debug\net8.0\MachineTest.pdb
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\MachineTest.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\MachineTest.AssemblyInfoInputs.cache
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\MachineTest.AssemblyInfo.cs
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\MachineTest.csproj.CoreCompileInputs.cache
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\MachineTest.dll
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\refint\MachineTest.dll
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\MachineTest.pdb
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\MachineTest.genruntimeconfig.cache
+C:\Users\SIVIN\PROJECTS\CAMP4DOTNET\Regular\Machinetest\MachineTest\MachineTest\obj\Debug\net8.0\ref\MachineTest.dll
